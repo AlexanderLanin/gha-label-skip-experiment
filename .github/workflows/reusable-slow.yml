@@ -1,0 +1,11 @@
+name: Reusable slow
+
+on:
+  workflow_call:
+
+jobs:
+  bazel:
+    name: Bazel
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 150
