@@ -6,10 +6,9 @@ on:
 
 jobs:
   static:
-    uses: ./.github/workflows/reusable.yml
+    uses: ./.github/workflows/reusable-literal.yml
     with:
       fork-pr-label: test-qnx
-      rename-ignored: false
   dynamic:
     uses: ./.github/workflows/reusable.yml
     with:
