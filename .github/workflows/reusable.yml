@@ -1,0 +1,24 @@
+name: Reusable
+
+on:
+  workflow_call:
+    inputs:
+      fork-pr-label:
+        type: string
+      rename-ignored:
+        type: boolean
+
+jobs:
+  bazel:
+    # Skip label events for any label other than fork-pr-label.
+    if: ${{ !github.event.label || github.event.label.name == inputs.fork-pr-label }}
+    name: >-
+      ${{ inputs.rename-ignored && github.event.label &&
+          github.event.label.name != inputs.fork-pr-label &&
+          'Bazel (label ignored)' || 'Bazel' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail on purpose
+        run: |
+          echo "event=${{ github.event_name }} action=${{ github.event.action }} label=${{ github.event.label.name }}"
+          exit 1
