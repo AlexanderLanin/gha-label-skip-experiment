@@ -1,0 +1,21 @@
+name: Matrix
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+jobs:
+  qnx:
+    if: ${{ !github.event.label || github.event.label.name == 'test-qnx' }}
+    strategy:
+      matrix:
+        config: [a, b, c]
+    concurrency:
+      group: qnx-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ strategy.job-index }}
+      cancel-in-progress: true
+    uses: ./.github/workflows/reusable-slow.yml
+  gated:
+    concurrency:
+      group: gated-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ strategy.job-index }}
+      cancel-in-progress: true
+    uses: ./.github/workflows/reusable-gated.yml
