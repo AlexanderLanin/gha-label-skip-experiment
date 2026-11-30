@@ -1,0 +1,17 @@
+name: Workflow level
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+# Runs for other labels get a unique group and cancel nothing.
+concurrency:
+  group: >-
+    qnx-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}${{
+    github.event.label && github.event.label.name != 'test-qnx' && format('-{0}', github.run_id) || '' }}
+  cancel-in-progress: true
+
+jobs:
+  qnx:
+    if: ${{ !github.event.label || github.event.label.name == 'test-qnx' }}
+    uses: ./.github/workflows/reusable-slow.yml
