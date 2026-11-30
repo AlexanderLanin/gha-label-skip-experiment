@@ -4,3 +4,4 @@ Does a skipped job hide an earlier failed check with the same name, and does a s
 change
 a
 b
+c
